@@ -3,43 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10281c">
 <title>筏子溪生態圖鑑｜外來種警察</title>
 <link rel="icon" href="/art/badge.webp">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
-  .guide { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px; }
-  .guide h1 { color: var(--green); margin: 4px 0 8px; font-size: clamp(28px, 4vw, 40px); }
-  .filters { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
-  .filters button { border: 2px solid var(--green); border-radius: 999px; background: var(--paper); padding: 6px 14px; font-weight: 700; cursor: pointer; color: var(--green); }
-  .filters button[aria-pressed="true"] { background: var(--green); color: #fff; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
-  .sp { background: var(--paper); border: 3px solid var(--green-2); border-radius: 16px; padding: 10px; display: grid; gap: 8px; scroll-margin-top: 16px; }
-  .sp.alien { border-color: #e78c7b; }
-  .sp:target { box-shadow: 0 0 0 5px var(--gold); }
-  .sp .card-slot { width: 100%; }
-  .sp h2 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 8px; }
-  .pill { font-size: 12px; border-radius: 999px; padding: 1px 8px; background: #dff0d8; color: var(--green); }
-  .alien .pill { background: #fde1dc; color: var(--red); }
-  .sp p { margin: 0; font-size: 14px; line-height: 1.6; }
-  .sp a { font-weight: 700; color: var(--green); }
-  .note { background: #fff8dc; border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.7; }
+  .guide { max-width: 1120px; margin: 0 auto; padding: 66px 16px 40px; }
+  .guide h1 { margin: 6px 0 10px; text-align: center; }
+  .guide .logo { font-size: clamp(34px, 6vw, 56px); }
+  .intro { max-width: 760px; margin: 0 auto 18px; text-align: center; color: #cfe8d6; line-height: 1.7; }
+  .filters { display: flex; gap: 10px; justify-content: center; margin: 18px 0 24px; flex-wrap: wrap; }
+  .filters .gbtn { font-size: 16px; padding: 8px 16px; }
+  .filters .gbtn[aria-pressed="false"] { background: linear-gradient(#e9e1c6, #cfc4a2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px; }
+  .sp { display: grid; gap: 8px; text-align: center; scroll-margin-top: 70px; }
+  .sp .card { width: 100%; box-shadow: 0 10px 18px rgba(0,0,0,.5); transition: transform .2s; }
+  .sp .card:hover { transform: translateY(-6px) rotate(-1deg); }
+  .sp:target .card { box-shadow: 0 0 0 5px var(--gold), 0 10px 18px rgba(0,0,0,.5); }
+  .sp h2 { margin: 4px 0 0; font-size: 20px; }
+  .sp p { margin: 0; font-size: 14px; color: #cfe8d6; line-height: 1.6; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 10px; border-radius: 999px; font-weight: 900; margin-left: 6px; vertical-align: middle; }
+  .native .tag { background: #7ee2a3; color: #10361f; }
+  .alien .tag { background: #ff8b8b; color: #4a0d0d; }
+  .sp a { color: var(--gold); font-weight: 900; text-decoration: none; }
+  .sp a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<header class="topnav">
-  <a class="brand" href="/"><img src="/art/badge.webp" alt=""><span><b>外來種警察</b><small>筏子溪生態保育</small></span></a>
-  <nav><a href="/">🎴 回遊戲</a></nav>
+<header class="hud">
+  <a class="hud-brand" href="/"><img src="/art/badge.webp" alt=""><span>外來種警察</span></a>
+  <div class="hud-actions"><a class="icon-btn" href="/" title="回遊戲" aria-label="回遊戲">🎴</a></div>
 </header>
 <main class="guide">
-  <p class="eyebrow">FAZI CREEK · ECO FIELD GUIDE</p>
-  <h1>筏子溪生態圖鑑 🔎</h1>
-  <p class="note">先看卡上的插畫找外觀特徵，再點「維基百科」看真實照片與更多資料。卡牌上的 QR Code 也會直接連到同一個維基百科條目。<br>
-  ⚠️ 外來種不一定是「外來入侵種」，現實中請不要任意捕捉、移除或放生。各物種在筏子溪的實際紀錄仍以政府生態調查資料為準。</p>
+  <h1 class="logo"><span>生態</span><span>圖鑑</span></h1>
+  <p class="intro">先看卡上的插畫找特徵，再點「看真實照片」到維基百科。卡牌上的 QR Code 也連到同一個條目。<br>
+  外來種不一定是「外來入侵種」，現實中請不要任意捕捉或放生；各物種在筏子溪的實際紀錄以政府生態調查資料為準。</p>
   <div class="filters" role="group" aria-label="篩選">
-    <button type="button" data-f="all" aria-pressed="true">全部 20 種</button>
-    <button type="button" data-f="native" aria-pressed="false">原生種</button>
-    <button type="button" data-f="alien" aria-pressed="false">外來種</button>
+    <button class="gbtn gold" type="button" data-f="all" aria-pressed="true">全部</button>
+    <button class="gbtn gold" type="button" data-f="native" aria-pressed="false">原生種</button>
+    <button class="gbtn gold" type="button" data-f="alien" aria-pressed="false">外來種</button>
   </div>
   <div id="grid" class="grid"></div>
 </main>
@@ -49,10 +54,10 @@ fetch('/data/species.json').then(r => r.json()).then(d => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   grid.innerHTML = d.species.map(s => `
     <article class="sp ${s.native ? 'native' : 'alien'}" id="${s.id}">
-      <div class="card-slot"><img src="${s.img}" alt="${esc(s.name)}卡牌" loading="lazy"></div>
-      <h2>${esc(s.name)} <span class="pill">${s.native ? '原生種' : '外來種'}</span></h2>
+      <div class="card"><img src="${s.img}" alt="${esc(s.name)}卡牌" loading="lazy"></div>
+      <h2>${esc(s.name)}<span class="tag">${s.native ? '原生種' : '外來種'}</span></h2>
       <p>${esc(s.clue)}</p>
-      <a href="${s.wiki}" target="_blank" rel="noopener">維基百科：看真實照片 ↗</a>
+      <a href="${s.wiki}" target="_blank" rel="noopener">看真實照片 ↗</a>
     </article>`).join('');
   document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
     document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
