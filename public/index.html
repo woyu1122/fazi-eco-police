@@ -28,13 +28,26 @@
 <!-- ================= 標題畫面 ================= -->
 <main id="home" class="screen home">
   <section class="title-art">
-    <div class="title-cards" aria-hidden="true">
+    <h1 class="sr-only">外來種警察｜筏子溪生態保育</h1>
+    <div class="title-cards">
       <img class="tc tc1" src="/cards/redslider.webp" alt="">
-      <img class="tc tc2" src="/cards/back.webp" alt="">
       <img class="tc tc3" src="/cards/egret.webp" alt="">
+      <!-- 主視覺：原圖去掉 AI 字，標題用真字型重排 -->
+      <svg class="tc tc2 key-visual" viewBox="0 0 1024 1536" role="img" aria-label="外來種警察 筏子溪生態保育">
+        <image href="/art/key-visual-clean.webp" width="1024" height="1536"/>
+        <defs>
+          <g id="kvWords" text-anchor="middle" font-family="Huninn, Noto Sans TC, sans-serif">
+            <text x="512" y="842" font-size="146" letter-spacing="6">外來種</text>
+            <text x="512" y="985" font-size="150" letter-spacing="20">警察</text>
+          </g>
+        </defs>
+        <use href="#kvWords" class="kv-outline"/>
+        <use href="#kvWords" class="kv-fill"/>
+        <path id="kvArc" d="M318 1062 Q512 1098 706 1062" fill="none"/>
+        <text class="kv-ribbon" font-size="50" letter-spacing="5" font-family="Huninn, Noto Sans TC, sans-serif"><textPath href="#kvArc" startOffset="50%" text-anchor="middle">筏子溪生態保育</textPath></text>
+      </svg>
     </div>
-    <h1 class="logo"><span>外來種</span><span>警察</span></h1>
-    <p class="logo-sub">筏子溪生態保育 · 搶鈴桌遊</p>
+    <p class="logo-sub">2～8 人 · 線上搶鈴桌遊</p>
   </section>
 
   <section class="board signup">
@@ -91,10 +104,46 @@
           <div id="timerNum" class="timer-num" hidden></div>
         </div>
         <button id="bell" class="bell" type="button" aria-label="按警鈴">
-          <span class="bell-knob"></span>
-          <span class="bell-dome"></span>
-          <span class="bell-base"></span>
-          <span class="bell-wave"></span>
+          <span class="bell-ripple"></span><span class="bell-ripple r2"></span>
+          <!-- 俯視服務鈴（依使用者草圖）：淺灰外圈底座 → 黑色鈴蓋邊 → 白色鈴面 → 灰色按鈕 -->
+          <svg class="bell-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="bBase" cx="45%" cy="40%" r="62%">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#f1f1ef"/><stop offset="1" stop-color="#d9d9d6"/>
+              </radialGradient>
+              <radialGradient id="bDome" cx="40%" cy="34%" r="70%">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fbfbfa"/><stop offset=".85" stop-color="#ececea"/><stop offset="1" stop-color="#dcdcd9"/>
+              </radialGradient>
+              <radialGradient id="bKnob" cx="40%" cy="35%" r="72%">
+                <stop offset="0" stop-color="#e2e2e2"/><stop offset=".55" stop-color="#c2c2c2"/><stop offset="1" stop-color="#9a9a9a"/>
+              </radialGradient>
+              <filter id="bSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+              <filter id="bBlur6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <!-- 桌面上的影子 -->
+            <circle cx="103" cy="107" r="93" fill="#000" opacity=".4" filter="url(#bBlur6)"/>
+            <!-- 底座：淺灰外圈 -->
+            <circle cx="100" cy="100" r="92" fill="url(#bBase)"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#c4c4c2" stroke-width="5"/>
+            <circle cx="100" cy="100" r="86.5" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/>
+            <!-- 鈴蓋投在底座上的淡影 -->
+            <circle cx="102" cy="104" r="76" fill="#000" opacity=".16" filter="url(#bSoft)"/>
+            <g class="bell-dome">
+              <!-- 白色鈴面＋黑色邊 -->
+              <circle cx="100" cy="100" r="74" fill="url(#bDome)"/>
+              <circle cx="100" cy="100" r="74" fill="none" stroke="#151515" stroke-width="5.5"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#000" stroke-width="1.5" opacity=".08"/>
+              <!-- 細緻光澤 -->
+              <ellipse cx="74" cy="64" rx="34" ry="15" transform="rotate(-38 74 64)" fill="#fff" opacity=".9" filter="url(#bSoft)"/>
+              <path d="M152 124 a58 58 0 0 1 -44 42" fill="none" stroke="#d2d2cf" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+            </g>
+            <!-- 中央灰色按鈕 -->
+            <g class="bell-knob">
+              <circle cx="101.5" cy="103" r="21" fill="#000" opacity=".22" filter="url(#bSoft)"/>
+              <circle cx="100" cy="100" r="19" fill="url(#bKnob)"/>
+              <circle cx="100" cy="100" r="19" fill="none" stroke="#7d7d7d" stroke-width="3"/>
+              <ellipse cx="94" cy="93" rx="7" ry="4.5" transform="rotate(-35 94 93)" fill="#fff" opacity=".75" filter="url(#bSoft)"/>
+            </g>
         </button>
       </div>
 
@@ -138,18 +187,103 @@
 
 <!-- 規則 -->
 <div id="rulesOverlay" class="overlay" hidden>
-  <div class="board rules">
+  <div class="manual" role="dialog" aria-label="桌遊說明書">
     <button class="x" type="button" data-close-rules aria-label="關閉">✕</button>
-    <div class="board-head">遊戲規則</div>
-    <ol>
-      <li>2～8 人，80 張物種卡（20 種 × 4 張）平均發給大家。</li>
-      <li>輪到你就點自己的牌堆，把最上面一張翻到桌子中央；沒人按鈴的牌就留在牌堆裡。</li>
-      <li>看到<b class="red">外來種</b>就搶按警鈴，最快的人把它收容。</li>
-      <li>看到<b class="green">原生種</b>卻按鈴，最快的人拿到一張放槍警告。</li>
-      <li>先收容 <b>13 張</b>獲勝；累積 <b>3 張</b>警告出局，其他人獲勝。</li>
-      <li>牌全部翻完，最後一張還能搶；之後收容最多的人獲勝。</li>
-    </ol>
-    <p class="note">電腦：點牌堆或按 F 翻牌，空白鍵按鈴。外來種不一定是入侵種，現實中請勿任意捕捉或放生。</p>
+    <nav class="m-tabs" role="tablist">
+      <button type="button" role="tab" data-page="0" aria-selected="true">快速規則</button>
+      <button type="button" role="tab" data-page="1">遊戲準備</button>
+      <button type="button" role="tab" data-page="2">遊戲流程</button>
+      <button type="button" role="tab" data-page="3">生態圖鑑</button>
+    </nav>
+    <div class="m-pages" id="mPages">
+
+      <!-- 快速規則 -->
+      <section class="m-page" role="tabpanel">
+        <header class="m-head"><h2><span class="paw">🐾</span>快速規則<span class="paw">🐾</span></h2></header>
+        <div class="m-facts">
+          <div><b>遊戲人數</b>2～8 人</div>
+          <div><b>遊戲時間</b>5～10 分鐘</div>
+          <div><b>適合年齡</b>全年齡</div>
+        </div>
+        <ol class="m-steps">
+          <li><div><h3>輪流翻牌</h3><p>依順時針順序，輪流翻開 1 張牌。</p></div><img src="/art/manual/flow-flip.webp" alt=""></li>
+          <li><div><h3>看到外來種按鈴</h3><p>看到外來種生物，立刻按下鈴鐺！</p></div><img src="/art/manual/flow-ring.webp" alt=""></li>
+          <li><div><h3>按對放進收容區</h3><p>按對了！將該外來種牌放進收容區。</p></div><img src="/art/manual/flow-capture.webp" alt=""></li>
+          <li><div><h3>原生種誤按拿 1 張放槍警告卡</h3><p>如果是原生種卻按鈴，需拿 1 張「放槍警告卡」。</p></div><img src="/art/manual/flow-warning.webp" alt=""></li>
+          <li><div><h3>收集 13 張外來種獲勝</h3><p>率先收集 13 張外來種牌的玩家獲勝！</p></div><img src="/art/manual/prep-cage.webp" alt=""></li>
+          <li><div><h3>累積 3 張警告卡落敗</h3><p>如果累積 3 張「放槍警告卡」，就立刻落敗！</p></div><img src="/art/manual/prep-warning.webp" alt=""></li>
+        </ol>
+      </section>
+
+      <!-- 遊戲準備 -->
+      <section class="m-page" role="tabpanel" hidden>
+        <header class="m-head"><h2><span class="paw">🐾</span>遊戲準備<span class="paw">🐾</span></h2><p>準備好卡牌與鈴鐺，一起展開守護筏子溪的任務吧！</p></header>
+        <ol class="m-steps">
+          <li><div><h3>洗勻卡牌</h3><p>將所有生物卡牌充分洗勻。</p></div><img src="/art/manual/prep-shuffle.webp" alt=""></li>
+          <li><div><h3>平均分配手牌</h3><p>將洗好的卡牌平均分給所有玩家。</p></div><img src="/art/manual/prep-deal.webp" alt=""></li>
+          <li><div><h3>每位玩家拿 1 張角色卡與收容區</h3><p>每位玩家選擇 1 張角色卡，並拿取 1 個收容區，放在自己面前。</p></div><span class="pair"><img src="/art/manual/prep-character.webp" alt=""><img src="/art/manual/prep-cage.webp" alt=""></span></li>
+          <li><div><h3>將鈴鐺放在中央</h3><p>把鈴鐺放在所有玩家都能輕鬆按到的桌子中央。</p></div><img src="/art/manual/prep-bell.webp" alt=""></li>
+          <li><div><h3>警告卡放在旁邊備用</h3><p>將放槍警告卡洗勻後，放在一旁作為備用牌堆，待需要時使用。</p></div><img src="/art/manual/prep-warning.webp" alt=""></li>
+        </ol>
+        <div class="m-say"><img src="/art/manual/mascot-point.webp" alt=""><p>準備完成！<br>現在就開始守護筏子溪吧！</p></div>
+        <h3 class="m-sub"><span class="paw">🐾</span>配件一覽<span class="paw">🐾</span></h3>
+        <ul class="m-parts">
+          <li><img src="/art/manual/prep-deal.webp" alt=""><b>生物卡</b><span>80 張</span><small>20 種 × 4 張</small></li>
+          <li><img src="/art/manual/prep-character.webp" alt=""><b>角色卡</b><span>9 張</span><small>每位玩家選 1 張</small></li>
+          <li><img src="/art/manual/prep-cage.webp" alt=""><b>收容區</b><span>8 個</span><small>放收容的外來種</small></li>
+          <li><img src="/art/manual/prep-bell.webp" alt=""><b>鈴鐺</b><span>1 個</span><small>發現外來種立即按鈴</small></li>
+          <li><img src="/art/manual/prep-warning.webp" alt=""><b>放槍警告卡</b><span>若干張</span><small>原生種誤按時拿取</small></li>
+        </ul>
+      </section>
+
+      <!-- 遊戲流程 -->
+      <section class="m-page" role="tabpanel" hidden>
+        <header class="m-head"><h2><span class="paw">🐾</span>遊戲流程<span class="paw">🐾</span></h2><p>一起觀察、判斷、合作，守護筏子溪的生態平衡！</p></header>
+        <ol class="m-steps">
+          <li><div><h3>輪流翻牌</h3><p>依順時針順序，每次翻開 1 張生物卡。</p></div><img src="/art/manual/flow-flip.webp" alt=""></li>
+          <li><div><h3>發現外來種搶鈴</h3><p>當翻開的生物是外來種時，所有玩家立即按下鈴鐺！</p></div><img src="/art/manual/flow-ring.webp" alt=""></li>
+          <li><div><h3>按對就收容</h3><p>按對的玩家將該外來種卡放進自己的收容區。</p></div><img src="/art/manual/flow-capture.webp" alt=""></li>
+          <li><div><h3>原生種誤按拿警告卡</h3><p>如果翻開的是原生種，但有人按鈴，則該玩家需拿 1 張放槍警告卡。</p></div><img src="/art/manual/flow-warning.webp" alt=""></li>
+          <li><div><h3>檢查勝負條件</h3><p>持續進行遊戲，直到有玩家達成勝利條件或遊戲結束。</p></div><img src="/art/manual/mascot-magnifier.webp" alt=""></li>
+        </ol>
+        <div class="m-boxes">
+          <div class="m-box"><h3>🏆 勝負條件</h3><ol>
+            <li>先收集 13 張外來種卡牌獲勝！</li>
+            <li>先累積 3 張放槍警告卡落敗！</li>
+            <li>若手牌全部出完，收容最多者獲勝；同數量並列第一。</li>
+          </ol></div>
+          <div class="m-box"><h3>⚠️ 注意事項</h3><ol>
+            <li>多人同時按鈴，以最先碰到鈴鐺者優先（線上版以伺服器最先收到的為準）。</li>
+            <li>無人按鈴的牌直接棄置。</li>
+            <li>遊戲後可掃描 QR Code，認識更多外來種與原生種。</li>
+          </ol></div>
+        </div>
+      </section>
+
+      <!-- 生態圖鑑 -->
+      <section class="m-page" role="tabpanel" hidden>
+        <header class="m-head"><h2><span class="paw">🐾</span>數位生態圖鑑<span class="paw">🐾</span></h2></header>
+        <div class="m-guide">
+          <img class="m-qr" src="/art/manual/qr-guide.png" alt="生態圖鑑 QR Code">
+          <div>
+            <p>掃描 QR Code，探索筏子溪的外來種與原生種，認識更多生態知識，一起守護美麗的溪流環境！</p>
+            <a class="gbtn gold" href="/guide.html" target="_blank" rel="noopener">開啟生態圖鑑</a>
+          </div>
+          <img class="m-guide-cat" src="/art/manual/mascot-magnifier.webp" alt="">
+        </div>
+        <div class="m-box m-online"><h3>🎮 線上版怎麼玩</h3><ol>
+          <li>建立房間後，把邀請連結傳給朋友。</li>
+          <li>輪到你時，點自己的牌堆翻牌（電腦也可以按 F）。</li>
+          <li>看到外來種就點桌上的鈴鐺（電腦也可以按空白鍵）。</li>
+        </ol></div>
+        <p class="m-note">外來種不一定是「外來入侵種」，現實中請不要任意捕捉或放生。</p>
+      </section>
+    </div>
+    <div class="m-nav">
+      <button type="button" class="gbtn green" id="mPrev" aria-label="上一頁">◀</button>
+      <span class="m-dots" id="mDots"></span>
+      <button type="button" class="gbtn green" id="mNext" aria-label="下一頁">▶</button>
+    </div>
   </div>
 </div>
 

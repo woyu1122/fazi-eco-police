@@ -293,7 +293,7 @@
         drawPile({ good: ok, text: ok ? `${who} 收容！` : `${who} 放槍！` });
         if (!ok) {
           const top = pile[pile.length - 1]; if (top) top.wrong = true;
-          if (f.result.by === me) $('#bell').classList.add('shake'), setTimeout(() => $('#bell').classList.remove('shake'), 450);
+          if (f.result.by === me) $('#bell').classList.add('shake'), setTimeout(() => $('#bell').classList.remove('shake'), 560);
           return;
         }
         await new Promise((r) => setTimeout(r, 700));
@@ -320,7 +320,7 @@
     const b = $('#bell');
     b.disabled = true;
     b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
-    setTimeout(() => b.classList.remove('hit'), 500);
+    setTimeout(() => b.classList.remove('hit'), 850);
     sfx('bell');
     socket.emit('ring', { seq: state.face.seq }, () => {});
   }
@@ -328,7 +328,7 @@
   $('#bell').addEventListener('pointerdown', (e) => { e.preventDefault(); ring(); });
   $('#bell').addEventListener('keydown', (e) => { if (e.key === 'Enter') ring(); });
   document.addEventListener('keydown', (e) => {
-    if ($('#table').hidden || e.target.matches('input')) return;
+    if ($('#table').hidden || !$('#rulesOverlay').hidden || e.target.matches('input')) return;
     if (e.code === 'Space') { e.preventDefault(); ring(); }
     if (e.key === 'f' || e.key === 'F') flip();
   });
@@ -365,8 +365,40 @@
   $('#homeBtn').onclick = leaveRoom;
 
   // ---------- 規則 ----------
-  document.querySelectorAll('[data-open-rules]').forEach((b) => (b.onclick = () => ($('#rulesOverlay').hidden = false)));
-  $('#rulesOverlay').addEventListener('click', (e) => { if (e.target.id === 'rulesOverlay' || e.target.matches('[data-close-rules]')) $('#rulesOverlay').hidden = true; });
+  // 說明書：分頁、上一頁／下一頁、手機左右滑
+  const mPages = [...document.querySelectorAll('.m-page')];
+  const mTabs = [...document.querySelectorAll('.m-tabs [data-page]')];
+  let mAt = 0;
+  $('#mDots').innerHTML = mPages.map(() => '<i></i>').join('');
+  function manualGo(i) {
+    mAt = Math.max(0, Math.min(mPages.length - 1, i));
+    mPages.forEach((p, k) => (p.hidden = k !== mAt));
+    mTabs.forEach((t, k) => t.setAttribute('aria-selected', k === mAt));
+    [...$('#mDots').children].forEach((d, k) => d.classList.toggle('on', k === mAt));
+    $('#mPrev').disabled = mAt === 0;
+    $('#mNext').disabled = mAt === mPages.length - 1;
+    $('#mPages').scrollTop = 0;
+    mTabs[mAt].scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  }
+  mTabs.forEach((t) => (t.onclick = () => manualGo(+t.dataset.page)));
+  $('#mPrev').onclick = () => manualGo(mAt - 1);
+  $('#mNext').onclick = () => manualGo(mAt + 1);
+  let swipeX = null;
+  $('#mPages').addEventListener('touchstart', (e) => { swipeX = e.touches[0].clientX; }, { passive: true });
+  $('#mPages').addEventListener('touchend', (e) => {
+    if (swipeX == null) return;
+    const dx = e.changedTouches[0].clientX - swipeX; swipeX = null;
+    if (Math.abs(dx) > 60) manualGo(mAt + (dx < 0 ? 1 : -1));
+  });
+  const openManual = () => { $('#rulesOverlay').hidden = false; manualGo(0); };
+  document.querySelectorAll('[data-open-rules]').forEach((b) => (b.onclick = openManual));
+  $('#rulesOverlay').addEventListener('click', (e) => { if (e.target.id === 'rulesOverlay' || e.target.closest('[data-close-rules]')) $('#rulesOverlay').hidden = true; });
+  document.addEventListener('keydown', (e) => {
+    if ($('#rulesOverlay').hidden) return;
+    if (e.key === 'Escape') $('#rulesOverlay').hidden = true;
+    if (e.key === 'ArrowRight') manualGo(mAt + 1);
+    if (e.key === 'ArrowLeft') manualGo(mAt - 1);
+  });
 
   // ---------- 伺服器事件 ----------
   socket.on('state', (s) => {
