@@ -1,0 +1,12 @@
+# Render.com 一鍵部署設定（免費方案支援 WebSocket）
+services:
+  - type: web
+    name: fazi-eco-police
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

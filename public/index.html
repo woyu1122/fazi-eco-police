@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>外來種警察｜筏子溪生態保育桌遊</title>
+<meta name="description" content="2～8 人線上搶鈴桌遊：翻開卡牌，看到外來種就按鈴！認識臺中筏子溪的原生種與外來種。">
+<link rel="icon" href="/art/badge.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="/"><img src="/art/badge.webp" alt=""><span><b>外來種警察</b><small>筏子溪生態保育</small></span></a>
+  <nav>
+    <a href="/guide.html" target="_blank" rel="noopener">📖 生態圖鑑</a>
+    <button type="button" data-open-rules>遊戲規則</button>
+  </nav>
+</header>
+
+<!-- ================= 首頁：報到 ================= -->
+<main id="home" class="screen">
+  <section class="hero">
+    <p class="eyebrow">FAZI CREEK ECO POLICE</p>
+    <h1>一起出動，<br><em>守護筏子溪！</em></h1>
+    <p>翻開卡牌，看到<b class="red">外來種</b>就搶按警鈴！<br>2～8 人，分享房間連結就能一起玩。</p>
+    <div class="hero-cards">
+      <img src="/cards/back.webp" alt="卡背">
+      <img src="/cards/maodan.webp" alt="毛蛋角色卡">
+    </div>
+  </section>
+  <section class="panel signup">
+    <h2 id="signupTitle">準備開始執勤！</h2>
+    <label class="field">你的警察暱稱
+      <input id="nameInput" maxlength="12" placeholder="例：泓霖警官" autocomplete="nickname">
+    </label>
+    <p class="field-label">選擇你的角色卡</p>
+    <div id="catPicker" class="cat-picker" role="radiogroup" aria-label="選擇角色"></div>
+    <div id="joinBox" class="join-box" hidden>
+      <button id="joinLinkBtn" class="btn primary wide" type="button">加入房間 <span id="joinLinkCode"></span> →</button>
+    </div>
+    <div id="createBox">
+      <button id="createBtn" class="btn primary wide" type="button">＋ 建立新房間</button>
+      <p class="sep">或輸入朋友的房號</p>
+      <div class="join-row">
+        <input id="codeInput" maxlength="6" placeholder="6 位房號" autocapitalize="characters" spellcheck="false">
+        <button id="joinBtn" class="btn" type="button">加入</button>
+      </div>
+    </div>
+    <p id="homeMsg" class="msg" role="status"></p>
+  </section>
+</main>
+
+<!-- ================= 房間大廳 ================= -->
+<main id="lobby" class="screen" hidden>
+  <section class="panel lobby-panel">
+    <p class="eyebrow">筏子溪警察局</p>
+    <h2>房號 <span id="lobbyCode" class="code"></span></h2>
+    <div class="invite">
+      <input id="inviteLink" readonly aria-label="邀請連結">
+      <button id="copyBtn" class="btn" type="button">複製邀請連結</button>
+    </div>
+    <h3>執勤警察 <span id="lobbyCount"></span></h3>
+    <div id="lobbyPlayers" class="lobby-players"></div>
+    <div class="lobby-actions">
+      <button id="startBtn" class="btn primary" type="button">🚩 開始執勤</button>
+      <p id="lobbyWait" class="muted"></p>
+      <button id="leaveBtn" class="btn ghost" type="button">離開房間</button>
+    </div>
+    <p id="lobbyMsg" class="msg" role="status"></p>
+  </section>
+</main>
+
+<!-- ================= 桌面（依草圖配置） ================= -->
+<main id="table" class="screen table" hidden>
+  <!-- 上：其他玩家＋狀態 -->
+  <section class="t-top">
+    <div id="status" class="status" aria-live="polite"></div>
+    <div id="opponents" class="opponents"></div>
+  </section>
+
+  <!-- 中：翻開的卡 -->
+  <section class="t-center">
+    <div id="faceSlot" class="card-slot face" aria-live="polite">
+      <div class="slot-empty">等待翻牌</div>
+    </div>
+    <div class="piles">
+      <span>剩餘 <b id="remaining">0</b></span>
+      <span>棄牌 <b id="discardCount">0</b></span>
+    </div>
+  </section>
+
+  <!-- 右：警鈴 -->
+  <section class="t-bell">
+    <button id="bellBtn" class="bell" type="button" aria-label="按警鈴（空白鍵）">
+      <span class="bell-core">🔔</span>
+    </button>
+    <small class="key-hint">空白鍵</small>
+  </section>
+
+  <!-- 左下：我的狀態（小框）＋我的角色卡（大框） -->
+  <section class="t-me">
+    <div class="me-stats panel-mini">
+      <div class="stat"><span>收容</span><b id="myCaptures">0</b><small>/13</small></div>
+      <div class="stat warn"><span>警告</span><b id="myWarnings" class="dots"></b></div>
+    </div>
+    <div class="me-card panel-mini">
+      <div id="myCharSlot" class="card-slot mini"></div>
+      <div class="me-name"><b id="myName"></b><small id="myCatName"></small></div>
+    </div>
+  </section>
+
+  <!-- 下中：我的牌堆（點擊翻牌）＋我的收容區 -->
+  <section class="t-deck">
+    <button id="deckBtn" class="deck" type="button" aria-label="翻牌（F 鍵）">
+      <span class="card-slot mini"><img src="/cards/back.webp" alt="我的牌堆"></span>
+      <span class="deck-info"><b id="myHand">0</b> 張<small id="deckHint">等待輪到你</small></span>
+    </button>
+    <div class="captured">
+      <span id="capSlot" class="card-slot mini empty"></span>
+      <small>我的收容區</small>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status"></div>
+</main>
+
+<!-- 結束畫面 -->
+<div id="endOverlay" class="overlay" hidden>
+  <div class="panel end-panel">
+    <p class="eyebrow">任務結束</p>
+    <h2 id="endTitle"></h2>
+    <p id="endReason"></p>
+    <ol id="ranking" class="ranking"></ol>
+    <div class="end-actions">
+      <button id="againBtn" class="btn primary" type="button">再來一局</button>
+      <a class="btn" href="/guide.html" target="_blank" rel="noopener">看生態圖鑑</a>
+      <button id="homeBtn" class="btn ghost" type="button">回首頁</button>
+    </div>
+    <p id="againWait" class="muted"></p>
+  </div>
+</div>
+
+<!-- 規則 -->
+<div id="rulesOverlay" class="overlay" hidden>
+  <div class="panel rules-panel">
+    <button class="x" type="button" data-close-rules aria-label="關閉">✕</button>
+    <p class="eyebrow">HOW TO PLAY</p>
+    <h2>外來種警察｜遊戲規則</h2>
+    <ol>
+      <li>2～8 位玩家加入房間，房主按「開始執勤」。80 張物種卡（20 種 × 4 張）洗勻後發給大家。</li>
+      <li>輪到你就<b>直接翻</b>自己牌堆的下一張，<b>不用按跳過</b>；沒人按鈴的上一張會自動進棄牌區。</li>
+      <li>翻到<b class="red">外來種</b>：任何人都能搶按警鈴，最先按的人收容這張卡。</li>
+      <li>翻到<b class="green">原生種</b>卻按鈴：最先按的人拿到一張放槍警告。</li>
+      <li>先收容 <b>13 張</b>外來種立即獲勝；累積 <b>3 張</b>警告的人落敗，其他人獲勝。</li>
+      <li>牌全部翻完時，最後一張仍可搶鈴；之後收容最多的人獲勝，平手並列。</li>
+    </ol>
+    <p class="muted">搶鈴由伺服器依收到的先後判定。遊戲中的「收容」只是趣味設定：外來種不一定是入侵種，現實中請勿任意捕捉或放生。</p>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

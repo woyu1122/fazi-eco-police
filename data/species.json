@@ -1,0 +1,233 @@
+{
+ "species": [
+  {
+   "id": "zacco",
+   "name": "粗首馬口鱲",
+   "native": true,
+   "clue": "體型流線，常在溪流上層活動。",
+   "wiki": "https://zh.wikipedia.org/?curid=1027617&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNG",
+   "img": "/cards/zacco.webp"
+  },
+  {
+   "id": "onychostoma",
+   "name": "台灣石賓",
+   "native": true,
+   "clue": "喜歡群游，常見於溪流中層。",
+   "wiki": "https://zh.wikipedia.org/?curid=1422432&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNJ",
+   "img": "/cards/onychostoma.webp"
+  },
+  {
+   "id": "softshell",
+   "name": "中華鱉",
+   "native": true,
+   "clue": "外形扁平，喜歡潛伏在水底。",
+   "wiki": "https://zh.wikipedia.org/?curid=771598&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNM",
+   "img": "/cards/softshell.webp"
+  },
+  {
+   "id": "pondturtle",
+   "name": "斑龜",
+   "native": true,
+   "clue": "背甲深色，常在水邊曬太陽。",
+   "wiki": "https://zh.wikipedia.org/?curid=1025989&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNN",
+   "img": "/cards/pondturtle.webp"
+  },
+  {
+   "id": "keelback",
+   "name": "草花蛇",
+   "native": true,
+   "clue": "身形細長，常出現在草叢與水邊。",
+   "wiki": "https://zh.wikipedia.org/?curid=1026315&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNP",
+   "img": "/cards/keelback.webp"
+  },
+  {
+   "id": "redslider",
+   "name": "紅耳龜",
+   "native": false,
+   "clue": "頭側有紅色斑紋，常見於池塘水域。",
+   "wiki": "https://zh.wikipedia.org/?curid=432788&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNR",
+   "img": "/cards/redslider.webp"
+  },
+  {
+   "id": "iguana",
+   "name": "綠鬣蜥",
+   "native": false,
+   "clue": "體色翠綠，尾巴長而有明顯棘刺。",
+   "wiki": "https://zh.wikipedia.org/?curid=508708&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNT",
+   "img": "/cards/iguana.webp"
+  },
+  {
+   "id": "hyacinth",
+   "name": "布袋蓮",
+   "native": false,
+   "clue": "漂浮水面，葉柄膨大像小袋子。",
+   "wiki": "https://zh.wikipedia.org/?curid=144093&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNX",
+   "img": "/cards/hyacinth.webp"
+  },
+  {
+   "id": "mikania",
+   "name": "小花蔓澤蘭",
+   "native": false,
+   "clue": "生長快速，會攀附覆蓋其他植物。",
+   "wiki": "https://zh.wikipedia.org/?curid=633248&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNZ",
+   "img": "/cards/mikania.webp"
+  },
+  {
+   "id": "leucaena",
+   "name": "銀合歡",
+   "native": false,
+   "clue": "生長旺盛，容易在河岸形成大片族群。",
+   "wiki": "https://zh.wikipedia.org/?curid=467040&variant=zh-tw",
+   "qr": "https://w.wiki/3BeNa",
+   "img": "/cards/leucaena.webp"
+  },
+  {
+   "id": "papermulberry",
+   "name": "構樹",
+   "native": true,
+   "clue": "葉形變化大，果實成熟時呈橘紅色。",
+   "wiki": "https://zh.wikipedia.org/?curid=128377&variant=zh-tw",
+   "qr": "https://w.wiki/3BeU6",
+   "img": "/cards/papermulberry.webp"
+  },
+  {
+   "id": "chinaberry",
+   "name": "苦楝",
+   "native": true,
+   "clue": "春季會開淡紫色小花。",
+   "wiki": "https://zh.wikipedia.org/?curid=982474&variant=zh-tw",
+   "qr": "https://w.wiki/3BeRa",
+   "img": "/cards/chinaberry.webp"
+  },
+  {
+   "id": "egret",
+   "name": "小白鷺",
+   "native": true,
+   "clue": "全身白色，常在水邊覓食。",
+   "wiki": "https://zh.wikipedia.org/?curid=22864&variant=zh-tw",
+   "qr": "https://w.wiki/3BeRk",
+   "img": "/cards/egret.webp"
+  },
+  {
+   "id": "nightheron",
+   "name": "夜鷺",
+   "native": true,
+   "clue": "白天常休息，傍晚開始活動。",
+   "wiki": "https://zh.wikipedia.org/?curid=22866&variant=zh-tw",
+   "qr": "https://w.wiki/3BeS2",
+   "img": "/cards/nightheron.webp"
+  },
+  {
+   "id": "munia",
+   "name": "斑文鳥",
+   "native": true,
+   "clue": "體型小巧，腹部有鱗狀斑紋。",
+   "wiki": "https://zh.wikipedia.org/?curid=339131&variant=zh-tw",
+   "qr": "https://w.wiki/3BeSG",
+   "img": "/cards/munia.webp"
+  },
+  {
+   "id": "mosquitofish",
+   "name": "大肚魚",
+   "native": false,
+   "clue": "體型小、繁殖快，常見於靜水域。",
+   "wiki": "https://zh.wikipedia.org/?curid=801726&variant=zh-tw",
+   "qr": "https://w.wiki/3BeSY",
+   "img": "/cards/mosquitofish.webp"
+  },
+  {
+   "id": "tilapia",
+   "name": "吳郭魚",
+   "native": false,
+   "clue": "適應力強，常見於池塘與溪流。",
+   "wiki": "https://zh.wikipedia.org/?curid=1031492&variant=zh-tw",
+   "qr": "https://w.wiki/3BeSn",
+   "img": "/cards/tilapia.webp"
+  },
+  {
+   "id": "applesnail",
+   "name": "福壽螺",
+   "native": false,
+   "clue": "會產下鮮粉紅色的卵塊。",
+   "wiki": "https://zh.wikipedia.org/?curid=361455&variant=zh-tw",
+   "qr": "https://w.wiki/3BeTA",
+   "img": "/cards/applesnail.webp"
+  },
+  {
+   "id": "waterspinach",
+   "name": "空心菜",
+   "native": false,
+   "clue": "莖中空、葉片細長，常見於水邊。",
+   "wiki": "https://zh.wikipedia.org/?curid=141426&variant=zh-tw",
+   "qr": "https://w.wiki/3BeTS",
+   "img": "/cards/waterspinach.webp"
+  },
+  {
+   "id": "castor",
+   "name": "蓖麻",
+   "native": false,
+   "clue": "葉片大而掌狀，種子可榨油。",
+   "wiki": "https://zh.wikipedia.org/?curid=641655&variant=zh-tw",
+   "qr": "https://w.wiki/3BeTc",
+   "img": "/cards/castor.webp"
+  }
+ ],
+ "characters": [
+  {
+   "id": "maodan",
+   "name": "毛蛋",
+   "img": "/cards/maodan.webp"
+  },
+  {
+   "id": "cat-black",
+   "name": "黑貓警官",
+   "img": "/cards/cat-black.webp"
+  },
+  {
+   "id": "cat-orange",
+   "name": "橘貓警官",
+   "img": "/cards/cat-orange.webp"
+  },
+  {
+   "id": "cat-tabby",
+   "name": "虎斑貓警官",
+   "img": "/cards/cat-tabby.webp"
+  },
+  {
+   "id": "cat-white",
+   "name": "白貓警官",
+   "img": "/cards/cat-white.webp"
+  },
+  {
+   "id": "cat-calico",
+   "name": "三花貓警官",
+   "img": "/cards/cat-calico.webp"
+  },
+  {
+   "id": "cat-tuxedo",
+   "name": "賓士貓警官",
+   "img": "/cards/cat-tuxedo.webp"
+  },
+  {
+   "id": "cat-gray",
+   "name": "灰貓警官",
+   "img": "/cards/cat-gray.webp"
+  },
+  {
+   "id": "cat-cow",
+   "name": "乳牛貓警官",
+   "img": "/cards/cat-cow.webp"
+  }
+ ],
+ "back": "/cards/back.webp",
+ "copiesPerSpecies": 4
+}
